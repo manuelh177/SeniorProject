@@ -26,6 +26,7 @@ public class Inventory : MonoBehaviour
     }
 
     // Updates the inventory display using persistent data.
+    // Displays only resources the player currently owns.
     public void RefreshInventory()
     {
         inventoryText.text = "";
@@ -33,6 +34,10 @@ public class Inventory : MonoBehaviour
         for (int i = 0; i < resources.Length; i++)
         {
             int amount = playerData.GetResourceAmount(resources[i]);
+
+            // Hide resources with no remaining quantity.
+            if (amount <= 0)
+                continue;
 
             inventoryText.text += resources[i] + " - "
                 + amount.ToString() + "\n";

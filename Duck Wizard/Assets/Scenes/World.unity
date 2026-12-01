@@ -336,7 +336,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af4cc1d596738af4a93fea78b8c3639c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 100
+  maxHealth: 30
 --- !u!114 &38961712
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -944,7 +944,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   resources:
   - Wood
+  - Rare Wood
   - Stone
+  - Iron
+  - Gold
+  - Rare Ore
+  - Rare Gems
+  - Herbs
+  - Rare Herbs
+  - Common Fish
+  - Uncommon Fish
+  - Rare Fish
+  - Legendary Fish
 --- !u!1 &196218532
 GameObject:
   m_ObjectHideFlags: 0
@@ -18258,9 +18269,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
   attackRange: 1.5
-  attackDamage: 1
-  attackEnemy: 50
+  attackDamage: 2
+  attackEnemy: 2
   attackCooldown: 0.4
+  axeMastery: {fileID: 11400000, guid: 6a27be132e03c0e4ca5640fd8ad47fd6, type: 2}
+  swordMastery: {fileID: 11400000, guid: cadf50cd215ca1b4e8fa8f7af44fa076, type: 2}
   attackIndicator: {fileID: 2089097952}
   indicatorDuration: 0.15
 --- !u!1 &339173115
@@ -18398,7 +18411,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Get wood
+  m_text: Get all mats
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -20911,8 +20924,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9489a63c72e212c4393e35bbf904a988, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HarvestableResource
-  maxHealth: 3
-  woodDropPrefab: {fileID: 4518627546933066276, guid: 517381197ee24624db8d68ff22c95ea9, type: 3}
+  resourceType: 0
+  maxHealth: 20
+  resourceDropPrefab: {fileID: 4518627546933066276, guid: 517381197ee24624db8d68ff22c95ea9, type: 3}
+  dropQuantity: 1
   dropOffset: {x: 0.5, y: 0}
 --- !u!1 &1726725045
 GameObject:
@@ -21180,6 +21195,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   inventory: {fileID: 90835006}
+  amount: 100
 --- !u!114 &1907516413
 MonoBehaviour:
   m_ObjectHideFlags: 0

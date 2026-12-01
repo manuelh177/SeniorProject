@@ -23,27 +23,37 @@ MonoBehaviour:
       amount: 5
     - resourceName: Stone
       amount: 5
+    effectValue: 4
+    secondaryEffectValue: 0
   - description: Increases sword damage.
     costs:
     - resourceName: Iron
       amount: 10
     - resourceName: Wood
       amount: 5
+    effectValue: 6
+    secondaryEffectValue: 0
   - description: Increases sword damage.
     costs:
     - resourceName: Iron
       amount: 10
     - resourceName: Gold
       amount: 5
+    effectValue: 8
+    secondaryEffectValue: 0
   - description: Increases sword damage.
     costs:
     - resourceName: Gold
       amount: 15
     - resourceName: Rare Ore
       amount: 5
+    effectValue: 12
+    secondaryEffectValue: 0
   - description: Increases sword damage.
     costs:
     - resourceName: Rare Ore
       amount: 10
     - resourceName: Rare Gems
       amount: 5
+    effectValue: 15
+    secondaryEffectValue: 0

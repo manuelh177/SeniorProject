@@ -1,22 +1,18 @@
 using UnityEngine;
 
+// Temporary testing tool for adding resources.
 public class InventoryTest : MonoBehaviour
 {
     public Inventory inventory;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    [SerializeField] private int amount = 100;
 
     public void OnClicked()
     {
-        inventory.UpdateInventory("Wood", 1);
+        // Add the specified amount of every registered resource.
+        foreach (string resource in inventory.GetResourceNames())
+        {
+            inventory.UpdateInventory(resource, amount);
+        }
     }
 }

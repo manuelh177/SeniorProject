@@ -21,27 +21,37 @@ MonoBehaviour:
     costs:
     - resourceName: Wood
       amount: 5
+    effectValue: 1
+    secondaryEffectValue: 0
   - description: Unlocks improved crafting recipes.
     costs:
     - resourceName: Wood
       amount: 10
     - resourceName: Stone
       amount: 5
+    effectValue: 2
+    secondaryEffectValue: 0
   - description: Unlocks intermediate crafting recipes.
     costs:
     - resourceName: Iron
       amount: 10
     - resourceName: Gold
       amount: 5
+    effectValue: 3
+    secondaryEffectValue: 0
   - description: Unlocks advanced crafting recipes.
     costs:
     - resourceName: Gold
       amount: 15
     - resourceName: Rare Wood
       amount: 5
+    effectValue: 4
+    secondaryEffectValue: 0
   - description: Unlocks masterwork crafting recipes.
     costs:
     - resourceName: Rare Ore
       amount: 10
     - resourceName: Rare Gems
       amount: 5
+    effectValue: 5
+    secondaryEffectValue: 0

@@ -1,22 +1,40 @@
-
 using UnityEngine;
+using UnityEngine.Serialization;
 
+// Identifies which mastery upgrade applies to a resource.
+public enum HarvestableType
+{
+    Tree,
+    Rock,
+    Plant
+}
+
+// Handles the health and drops of harvestable objects.
 public class HarvestableResource : MonoBehaviour
 {
     [Header("Resource Settings")]
+    [SerializeField] private HarvestableType resourceType;
     [SerializeField] private int maxHealth = 3;
 
     [Header("Drop Settings")]
-    [SerializeField] private GameObject woodDropPrefab;
-    [SerializeField] private Vector2 dropOffset = new Vector2(0.5f, 0f);
+    [FormerlySerializedAs("woodDropPrefab")]
+    [SerializeField] private GameObject resourceDropPrefab;
+    [SerializeField] private int dropQuantity = 1;
+    [SerializeField]
+    private Vector2 dropOffset =
+        new Vector2(0.5f, 0f);
 
     private int currentHealth;
+
+    // Allows other scripts to identify the resource type.
+    public HarvestableType ResourceType => resourceType;
 
     void Start()
     {
         currentHealth = maxHealth;
     }
 
+    // Reduces resource health when attacked.
     public void TakeDamage(int damage)
     {
         if (damage <= 0 || currentHealth <= 0)
@@ -33,21 +51,24 @@ public class HarvestableResource : MonoBehaviour
         }
     }
 
+    // Spawns the configured resource drops.
     private void Harvest()
     {
         Debug.Log(gameObject.name + " was harvested!");
 
-        // Spawn wood next to the tree
-        if (woodDropPrefab != null)
+        if (resourceDropPrefab != null)
         {
-            Vector3 spawnPosition =
-                transform.position + (Vector3)dropOffset;
+            for (int i = 0; i < dropQuantity; i++)
+            {
+                Vector3 spawnPosition =
+                    transform.position + (Vector3)dropOffset;
 
-            Instantiate(
-                woodDropPrefab,
-                spawnPosition,
-                Quaternion.identity
-            );
+                Instantiate(
+                    resourceDropPrefab,
+                    spawnPosition,
+                    Quaternion.identity
+                );
+            }
         }
 
         Destroy(gameObject);

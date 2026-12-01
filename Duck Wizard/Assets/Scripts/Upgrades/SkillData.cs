@@ -33,8 +33,15 @@ public class SkillLevelData
     public string description;
 
     // All resources required to purchase this level.
-    // Every requirement must be met before the upgrade is purchased.
     public ResourceCost[] costs;
+
+    // Primary gameplay value associated with this upgrade level.
+    // Examples: attack damage, movement speed bonus, or recipe tier.
+    public float effectValue;
+
+    // Optional secondary value for upgrades with multiple effects.
+    // Example: additional dash charges alongside cooldown reduction.
+    public float secondaryEffectValue;
 }
 
 // Defines a reusable skill as a ScriptableObject.
@@ -74,4 +81,16 @@ public class SkillData : ScriptableObject
     // Automatically determines the maximum level of the skill
     // based on the number of configured upgrade levels.
     public int MaxLevel => levels.Length;
+
+    // Returns the gameplay effect of a purchased skill level.
+    // Uses the supplied default value when the skill is not upgraded.
+    public float GetEffectValue(int level, float defaultValue = 0f)
+    {
+        if (level <= 0 || levels == null || levels.Length == 0)
+            return defaultValue;
+
+        int index = Mathf.Clamp(level - 1, 0, levels.Length - 1);
+
+        return levels[index].effectValue;
+    }
 }
