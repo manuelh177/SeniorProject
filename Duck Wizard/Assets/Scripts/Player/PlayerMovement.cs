@@ -23,10 +23,15 @@ public class PlayerMovement : MonoBehaviour
 
     // Shared player data used to retrieve purchased upgrades.
     private PlayerData playerData;
+    private Animator anim;
+    private SpriteRenderer sprite;
+    private string currentAnim;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        anim = GetComponentInChildren<Animator>();
+        sprite = GetComponentInChildren<SpriteRenderer>();
         playerData = PlayerData.GetOrCreate();
     }
 
@@ -65,6 +70,33 @@ public class PlayerMovement : MonoBehaviour
             {
                 isDashing = false;
             }
+        }
+        UpdateAnimation();
+    }
+
+    void UpdateAnimation()
+    {
+        if (anim == null) return;
+
+        //Pick the animation: idle when still, walk or run when moving
+        string newAnim = "idle";
+
+        if (movement != Vector2.zero)
+        {
+            newAnim = (isSprinting || isDashing) ? "run" : "walk";
+        }
+
+        //Only switch when it changes, so the animation doesn't restart every frame
+        if (newAnim != currentAnim)
+        {
+            anim.Play(newAnim);
+            currentAnim = newAnim;
+        }
+
+        //Face the direction the player is moving
+        if (sprite != null && movement.x != 0)
+        {
+            sprite.flipX = movement.x < 0;
         }
     }
 
