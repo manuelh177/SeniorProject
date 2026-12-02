@@ -21,6 +21,7 @@ public class PlayerAttack : MonoBehaviour
     private float nextAttackTime;
     private Health playerHealth;
     private PlayerData playerData;
+    private PlayerMovement movement;
 
     void Awake()
     {
@@ -29,6 +30,8 @@ public class PlayerAttack : MonoBehaviour
 
         // Access the player's purchased skill levels.
         playerData = PlayerData.GetOrCreate();
+
+        movement = GetComponentInParent<PlayerMovement>();
     }
 
     void Update()
@@ -43,6 +46,11 @@ public class PlayerAttack : MonoBehaviour
     void Attack()
     {
         nextAttackTime = Time.time + attackCooldown;
+
+        if (movement != null)
+        {
+            movement.PlayPeck();
+        }
 
         // Display the attack indicator.
         if (attackIndicator != null)

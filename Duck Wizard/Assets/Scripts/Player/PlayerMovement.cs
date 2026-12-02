@@ -10,6 +10,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float dashSpeed = 15f;
     [SerializeField] private float dashDuration = 0.2f;
     [SerializeField] private float dashCooldown = 1f;
+    [SerializeField] private float peckDuration = 0.4f;
 
     private Rigidbody2D rb;
     private Vector2 movement;
@@ -26,6 +27,7 @@ public class PlayerMovement : MonoBehaviour
     private Animator anim;
     private SpriteRenderer sprite;
     private string currentAnim;
+    private float peckAnim;
 
     void Awake()
     {
@@ -78,6 +80,15 @@ public class PlayerMovement : MonoBehaviour
     {
         if (anim == null) return;
 
+        if (peckAnim > 0f)
+        {
+            peckAnim -= Time.deltaTime;
+
+            if (peckAnim > 0f) return;
+
+            currentAnim = ""; //switch back to idle/walk/run
+        }
+
         //Pick the animation: idle when still, walk or run when moving
         string newAnim = "idle";
 
@@ -98,6 +109,14 @@ public class PlayerMovement : MonoBehaviour
         {
             sprite.flipX = movement.x < 0;
         }
+    }
+    public void PlayPeck()
+    {
+        if (anim == null) return;
+
+        anim.Play("peck", 0, 0f); // restart the peck from the first frame
+        currentAnim = "peck";
+        peckAnim = peckDuration;
     }
 
     void FixedUpdate()
