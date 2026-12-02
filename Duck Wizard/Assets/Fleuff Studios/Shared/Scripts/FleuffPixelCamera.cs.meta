@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: f1e0ff5700000000000000000000c001
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 428282
+  packageName: Free Pixel Art Animals - Animated 2D Sprites Sample
+  packageVersion: 1.0
+  assetPath: Assets/Fleuff Studios/Shared/Scripts/FleuffPixelCamera.cs
+  uploadId: 1046796
