@@ -19,15 +19,17 @@ public class EnemyAI : MonoBehaviour
         anim = GetComponentInChildren<Animator>();
         sprite = GetComponentInChildren<SpriteRenderer>();
 
-        Collider2D myCollider = GetComponent<Collider2D>();
-
-        if (player != null && myCollider != null)
+        if (player != null)
         {
-            Collider2D[] playerColliders = player.GetComponentsInChildren<Collider2D>();
+            Collider2D[] myColliders = GetComponentsInChildren<Collider2D>(true);
+            Collider2D[] playerColliders = player.GetComponentsInChildren<Collider2D>(true);
 
-            foreach (Collider2D c in playerColliders)
+            foreach (Collider2D mine in myColliders)
             {
-                Physics2D.IgnoreCollision(myCollider, c);
+                foreach (Collider2D theirs in playerColliders)
+                {
+                    Physics2D.IgnoreCollision(mine, theirs);
+                }
             }
         }
     }
