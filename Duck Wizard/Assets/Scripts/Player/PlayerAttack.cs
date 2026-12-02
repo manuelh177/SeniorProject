@@ -114,7 +114,7 @@ public class PlayerAttack : MonoBehaviour
         {
             Debug.Log("Enemy has died and disappeared!");
 
-            Destroy(enemyHealth.gameObject);
+         //   Destroy(enemyHealth.gameObject);
         }
     }
 

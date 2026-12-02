@@ -11,6 +11,14 @@ public class EnemyAI : MonoBehaviour
     public float chaseRange = 3f;
 
     private float attackTimer;
+    private Animator anim;
+    private SpriteRenderer sprite;
+
+    void Start()
+    {
+        anim = GetComponentInChildren<Animator>();
+        sprite = GetComponentInChildren<SpriteRenderer>();
+    }
 
     void Update()
     {
@@ -23,11 +31,23 @@ public class EnemyAI : MonoBehaviour
             transform.position = Vector2.MoveTowards(transform.position, player.position, moveSpeed * Time.deltaTime);
         }
 
+        //Face the player
+        if (sprite != null)
+        {
+            sprite.flipX = player.position.x < transform.position.x;
+        }
+
         attackTimer += Time.deltaTime;
 
         if (distance <= attackRange && attackTimer >= attackCooldown)
         {
             Debug.Log("Enemy attacks Player!");
+
+            //Play the attack animation
+            if (anim != null)
+            {
+                anim.SetTrigger("Attack");
+            }
 
             Health playerHealth = player.GetComponent<Health>();
             if (playerHealth != null)
