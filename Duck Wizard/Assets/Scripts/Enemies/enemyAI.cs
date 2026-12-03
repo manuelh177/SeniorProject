@@ -4,11 +4,13 @@ public class EnemyAI : MonoBehaviour
 {
     public Transform player;
     public float moveSpeed = 2f;
-    public float attackRange = 1.5f;
+    public float attackRange = 2f;
     public int attackDamage = 10;
     public float attackCooldown = 1.5f;
 
-    public float chaseRange = 3f;
+    public float chaseRange = 4f;
+
+    public GameObject projectilePrefab; 
 
     private float attackTimer;
     private Animator anim;
@@ -19,6 +21,7 @@ public class EnemyAI : MonoBehaviour
         anim = GetComponentInChildren<Animator>();
         sprite = GetComponentInChildren<SpriteRenderer>();
 
+        // Let the enemy pass through the player, but still hit walls
         if (player != null)
         {
             Collider2D[] myColliders = GetComponentsInChildren<Collider2D>(true);
@@ -63,13 +66,35 @@ public class EnemyAI : MonoBehaviour
                 anim.SetTrigger("Attack");
             }
 
+            Shoot();
+
+            attackTimer = 0f;
+        }
+    }
+
+    void Shoot()
+    {
+        //If no projectile assigned, hurt the player directly
+        if (projectilePrefab == null)
+        {
             Health playerHealth = player.GetComponent<Health>();
             if (playerHealth != null)
             {
                 playerHealth.TakeDamage(attackDamage);
             }
 
-            attackTimer = 0f;
+            return;
+        }
+
+        Vector2 direction = (player.position - transform.position).normalized;
+
+        GameObject shot = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
+        shot.SetActive(true);
+
+        Projectile projectile = shot.GetComponent<Projectile>();
+        if (projectile != null)
+        {
+            projectile.Setup(direction, attackDamage);
         }
     }
 }

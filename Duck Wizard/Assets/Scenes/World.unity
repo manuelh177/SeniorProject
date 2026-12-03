@@ -353,10 +353,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
   player: {fileID: 0}
   moveSpeed: 2
-  attackRange: 1.5
+  attackRange: 2
   attackDamage: 10
   attackCooldown: 1.5
-  chaseRange: 3
+  chaseRange: 4
+  projectilePrefab: {fileID: 5227311855349911430, guid: 833c6979655b9bd46881df26cb78cb72, type: 3}
 --- !u!61 &38961713
 BoxCollider2D:
   m_ObjectHideFlags: 0
