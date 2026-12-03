@@ -2,12 +2,27 @@ using UnityEngine;
 
 public class spawnEnemy : MonoBehaviour
 {
-    public GameObject enemyToSpawn;
+    public GameObject[] enemiesToSpawn;
     public Transform playerTransform;
 
     public void SpawnEnemy()
     {
-        if (enemyToSpawn == null || playerTransform == null) return;
+        if (enemiesToSpawn == null)
+        {
+            Debug.Log("Spawner: no enemies in the list!");
+            return;
+        }
+
+        if (playerTransform == null)
+        {
+            Debug.Log("Spawner: Player Transform is empty!");
+            return;
+        }
+
+        //Pick a random enemy from the list
+        GameObject enemyToSpawn = enemiesToSpawn[Random.Range(0, enemiesToSpawn.Length)];
+
+        if (enemyToSpawn == null) return;
 
         Vector2 randomDirection = Random.insideUnitCircle.normalized;
 
