@@ -338,7 +338,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af4cc1d596738af4a93fea78b8c3639c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 30
+  maxHealth: 12
 --- !u!114 &38961712
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -18309,7 +18309,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
   attackRange: 1.5
   attackDamage: 2
-  attackEnemy: 10
+  attackEnemy: 2
   attackCooldown: 0.4
   axeMastery: {fileID: 11400000, guid: 6a27be132e03c0e4ca5640fd8ad47fd6, type: 2}
   swordMastery: {fileID: 11400000, guid: cadf50cd215ca1b4e8fa8f7af44fa076, type: 2}
