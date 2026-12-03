@@ -6,17 +6,19 @@ using UnityEngine;
 // persist when transitioning between scenes.
 public class Inventory : MonoBehaviour
 {
-    private TextMeshProUGUI inventoryText;
+    // private TextMeshProUGUI inventoryText;
 
     [SerializeField] private string[] resources;
     [SerializeField] private GameObject resourceRowPrefab;
     [SerializeField] private GameObject contentObject; //attach the UI "content" child gameobject to this
+    private Transform contentTransform; // for adding children
 
     private PlayerData playerData;
 
     void Awake()
     {
-        inventoryText = GetComponent<TextMeshProUGUI>();
+        // inventoryText = GetComponent<TextMeshProUGUI>();
+        contentTransform = contentObject.transform;
 
         // Access the shared persistent player data.
         playerData = PlayerData.GetOrCreate();
@@ -33,24 +35,29 @@ public class Inventory : MonoBehaviour
     {
         /*Inventory update: First, delete each row under the content gameObject. Then for each resource, add a resource row prefab as a child to content object if one is not there
          already. Update the text on the row's children to specify the resource name and count.
-         
-         But how do we know if one is there already?
-         change resource datatype?
-         lets just delete them and remake them
-         
-         1st step*/
-        inventoryText.text = "";
+         */
+        // inventoryText.text = "";
+        
+        //delete existing rows
+        contentObject.DestroyAllChildren();
 
         for (int i = 0; i < resources.Length; i++)
         {
+            // fetch resource amount
             int amount = playerData.GetResourceAmount(resources[i]);
 
             // Hide resources with no remaining quantity.
             if (amount <= 0)
                 continue;
 
-            inventoryText.text += resources[i] + " - "
-                + amount.ToString() + "\n";
+            // add resourceRow to content
+            GameObject newRow = Instantiate(resourceRowPrefab, contentTransform, false);
+            
+            // use helper to update resource text
+            newRow.GetComponent<ResourceRow>().UpdateResourceTextFields(resources[i], amount);
+            
+            // inventoryText.text += resources[i] + " - "
+            //     + amount.ToString() + "\n";
         }
     }
 

@@ -284,6 +284,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2350418357169452013}
   - component: {fileID: 6492334503475238536}
+  - component: {fileID: 3319313697370186215}
   m_Layer: 5
   m_Name: ResourceRow
   m_TagString: Untagged
@@ -338,3 +339,17 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &3319313697370186215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6601909494932999298}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcfdcc216382a4e1a924be8350ddbc71, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  resourceName: {fileID: 72413480267687170}
+  resourceCount: {fileID: 4081895175722558079}

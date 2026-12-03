@@ -9,7 +9,7 @@ public static class GameObjectExtensions
         if (gameObject == null) return;
         
         Transform transform = gameObject.transform;
-        for (int i = transform.childCount; i > 0; i--)
+        for (int i = transform.childCount - 1; i >= 0; i--)
         {
             Object.Destroy(transform.GetChild(i).gameObject);
         }
