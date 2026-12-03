@@ -20940,6 +20940,7 @@ MonoBehaviour:
   - Rare Fish
   - Legendary Fish
   resourceRowPrefab: {fileID: 6601909494932999298, guid: c72b8b09b5891478fbbab510dca090fa, type: 3}
+  inventoryObject: {fileID: 1494064581}
   contentObject: {fileID: 1047263485}
 --- !u!4 &1125801096
 Transform:
@@ -21441,6 +21442,7 @@ MonoBehaviour:
   - Rare Fish
   - Legendary Fish
   resourceRowPrefab: {fileID: 6601909494932999298, guid: c72b8b09b5891478fbbab510dca090fa, type: 3}
+  inventoryObject: {fileID: 0}
   contentObject: {fileID: 1047263485}
 --- !u!1 &1679930512 stripped
 GameObject:

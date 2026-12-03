@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 // Displays and manages the player's inventory.
 // Resource quantities are stored in PlayerData so they
@@ -10,8 +11,10 @@ public class Inventory : MonoBehaviour
 
     [SerializeField] private string[] resources;
     [SerializeField] private GameObject resourceRowPrefab;
+    [SerializeField] private GameObject inventoryObject;
     [SerializeField] private GameObject contentObject; //attach the UI "content" child gameobject to this
     private Transform contentTransform; // for adding children
+    private bool isInventoryHidden = true;
 
     private PlayerData playerData;
 
@@ -27,6 +30,15 @@ public class Inventory : MonoBehaviour
     void Start()
     {
         RefreshInventory();
+    }
+
+    void Update()
+    {
+        if (Keyboard.current.iKey.wasPressedThisFrame)
+        {
+            isInventoryHidden = !isInventoryHidden;
+            inventoryObject.SetActive(!isInventoryHidden);
+        }
     }
 
     // Updates the inventory display using persistent data.
