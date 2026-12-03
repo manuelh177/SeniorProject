@@ -9,6 +9,8 @@ public class Inventory : MonoBehaviour
     private TextMeshProUGUI inventoryText;
 
     [SerializeField] private string[] resources;
+    [SerializeField] private GameObject resourceRowPrefab;
+    [SerializeField] private GameObject contentObject; //attach the UI "content" child gameobject to this
 
     private PlayerData playerData;
 
@@ -29,6 +31,14 @@ public class Inventory : MonoBehaviour
     // Displays only resources the player currently owns.
     public void RefreshInventory()
     {
+        /*Inventory update: First, delete each row under the content gameObject. Then for each resource, add a resource row prefab as a child to content object if one is not there
+         already. Update the text on the row's children to specify the resource name and count.
+         
+         But how do we know if one is there already?
+         change resource datatype?
+         lets just delete them and remake them
+         
+         1st step*/
         inventoryText.text = "";
 
         for (int i = 0; i < resources.Length; i++)
