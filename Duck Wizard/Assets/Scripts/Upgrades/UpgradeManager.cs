@@ -6,7 +6,7 @@ using UnityEngine;
 // and permanent skill progression during a game session.
 public class UpgradeManager : MonoBehaviour
 {
-    [SerializeField] private Inventory inventory;
+    [SerializeField] private OldInventory inventory;
 
     private PlayerData playerData;
 

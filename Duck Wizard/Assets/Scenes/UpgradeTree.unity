@@ -1624,7 +1624,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c087b16876aa4f3f9463193e1214aa3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::InventoryTest
-  inventory: {fileID: 806028905}
+  inventory: {fileID: 806028908}
+  amount: 100
 --- !u!114 &562659810
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2645,7 +2646,7 @@ GameObject:
   - component: {fileID: 806028904}
   - component: {fileID: 806028907}
   - component: {fileID: 806028906}
-  - component: {fileID: 806028905}
+  - component: {fileID: 806028908}
   m_Layer: 5
   m_Name: TestInventory
   m_TagString: Untagged
@@ -2672,21 +2673,6 @@ RectTransform:
   m_AnchoredPosition: {x: -30, y: -20}
   m_SizeDelta: {x: 300, y: 100}
   m_Pivot: {x: 1, y: 1}
---- !u!114 &806028905
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 806028903}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c8a7b603582bc4020a26124a576ab5ef, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Inventory
-  resources:
-  - Wood
-  - Rare Wood
 --- !u!114 &806028906
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2787,6 +2773,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 806028903}
   m_CullTransparentMesh: 1
+--- !u!114 &806028908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 806028903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe0ff70269fa5432d93b7ec86d7104c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OldInventory
+  resources:
+  - Wood
+  - Red Wood
 --- !u!1 &828357700
 GameObject:
   m_ObjectHideFlags: 0
@@ -5557,7 +5558,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4d74ae692359ca4f95fe6d79c3a155c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeManager
-  inventory: {fileID: 806028905}
+  inventory: {fileID: 806028908}
 --- !u!4 &1390994918
 Transform:
   m_ObjectHideFlags: 0
