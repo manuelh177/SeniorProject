@@ -59,8 +59,8 @@ public class Inventory : MonoBehaviour
             int amount = playerData.GetResourceAmount(resources[i]);
 
             // Hide resources with no remaining quantity.
-            if (amount <= 0)
-                continue;
+            // if (amount <= 0)
+            //     continue;
 
             // add resourceRow to content
             GameObject newRow = Instantiate(resourceRowPrefab, contentTransform, false);
