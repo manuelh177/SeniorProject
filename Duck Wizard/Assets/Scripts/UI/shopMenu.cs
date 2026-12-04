@@ -23,4 +23,8 @@ public class shopMenu : MonoBehaviour
         SceneManager.LoadScene("forgingScene");
     }
 
+    public void goToSellMenu()
+    {
+        SceneManager.LoadScene("sellScene");
+    }
 }
