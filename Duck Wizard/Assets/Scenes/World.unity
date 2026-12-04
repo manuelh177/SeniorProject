@@ -256,6 +256,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 17032668}
   m_CullTransparentMesh: 1
+--- !u!1 &25262967 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7947911505737750455, guid: 4c4e80b50a323dc478f7c84e0b8fdad2, type: 3}
+  m_PrefabInstance: {fileID: 1848198428}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &34052075
 GameObject:
   m_ObjectHideFlags: 0
@@ -18101,11 +18106,33 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 339173115}
   m_CullTransparentMesh: 1
+--- !u!1 &390511948 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7947911505737750455, guid: 139b2d65b3145ad45bc13b6d111199de, type: 3}
+  m_PrefabInstance: {fileID: 1934542475}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &390511951 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7947911505737750448, guid: 139b2d65b3145ad45bc13b6d111199de, type: 3}
   m_PrefabInstance: {fileID: 1934542475}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &390511952
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 390511948}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9489a63c72e212c4393e35bbf904a988, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HarvestableResource
+  resourceType: 1
+  maxHealth: 10
+  resourceDropPrefab: {fileID: 7947911505737750455, guid: 6123bc6d07f1c483ba6a028c06bdc183, type: 3}
+  dropQuantity: 1
+  dropOffset: {x: 0.5, y: 0}
 --- !u!1 &400105003
 GameObject:
   m_ObjectHideFlags: 0
@@ -18243,6 +18270,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 400105003}
   m_CullTransparentMesh: 1
+--- !u!1 &415292352 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7947911505737750455, guid: ba7fef4c928d8c4459466bf93171730e, type: 3}
+  m_PrefabInstance: {fileID: 415621537}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &415621537
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18298,13 +18330,33 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7947911505737750455, guid: ba7fef4c928d8c4459466bf93171730e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 415621540}
   m_SourcePrefab: {fileID: 100100000, guid: ba7fef4c928d8c4459466bf93171730e, type: 3}
 --- !u!4 &415621538 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7947911505737750448, guid: ba7fef4c928d8c4459466bf93171730e, type: 3}
   m_PrefabInstance: {fileID: 415621537}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &415621540
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 415292352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9489a63c72e212c4393e35bbf904a988, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HarvestableResource
+  resourceType: 1
+  maxHealth: 10
+  resourceDropPrefab: {fileID: 7947911505737750455, guid: 6123bc6d07f1c483ba6a028c06bdc183, type: 3}
+  dropQuantity: 1
+  dropOffset: {x: 0.5, y: 0}
 --- !u!4 &418288499 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4881140839087191767, guid: beb1932d7f1244095be689989994a596, type: 3}
@@ -21501,6 +21553,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 634145703}
   m_CullTransparentMesh: 1
+--- !u!1 &660618916 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7947911505737750455, guid: d5762f992ea3bd544bb8287f66e8f844, type: 3}
+  m_PrefabInstance: {fileID: 2016850354}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &666364984 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4881140839087191767, guid: beb1932d7f1244095be689989994a596, type: 3}
@@ -22095,6 +22152,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &750268812 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7947911505737750455, guid: f826bf48ad5bedc4ab6cabe6c4e498e8, type: 3}
+  m_PrefabInstance: {fileID: 1429434772}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &764717184
 GameObject:
   m_ObjectHideFlags: 0
@@ -22228,11 +22290,33 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 764717184}
   m_CullTransparentMesh: 1
+--- !u!1 &789226243 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7947911505737750455, guid: f826bf48ad5bedc4ab6cabe6c4e498e8, type: 3}
+  m_PrefabInstance: {fileID: 1213134647}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &789226246 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7947911505737750448, guid: f826bf48ad5bedc4ab6cabe6c4e498e8, type: 3}
   m_PrefabInstance: {fileID: 1213134647}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &789226247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 789226243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9489a63c72e212c4393e35bbf904a988, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HarvestableResource
+  resourceType: 1
+  maxHealth: 10
+  resourceDropPrefab: {fileID: 7947911505737750455, guid: 6123bc6d07f1c483ba6a028c06bdc183, type: 3}
+  dropQuantity: 1
+  dropOffset: {x: 0.5, y: 0}
 --- !u!1001 &830020774
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22288,7 +22372,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7947911505737750455, guid: d5762f992ea3bd544bb8287f66e8f844, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1421229674}
   m_SourcePrefab: {fileID: 100100000, guid: d5762f992ea3bd544bb8287f66e8f844, type: 3}
 --- !u!4 &830020775 stripped
 Transform:
@@ -22412,6 +22499,11 @@ Transform:
   - {fileID: 1074038105}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &944523330 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7947911505737750455, guid: f826bf48ad5bedc4ab6cabe6c4e498e8, type: 3}
+  m_PrefabInstance: {fileID: 1519482182}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &979589167
 GameObject:
   m_ObjectHideFlags: 0
@@ -22460,6 +22552,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 51759654}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &986939865 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7947911505737750455, guid: f826bf48ad5bedc4ab6cabe6c4e498e8, type: 3}
+  m_PrefabInstance: {fileID: 2140073006}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1072023283
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22572,7 +22669,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7947911505737750455, guid: f826bf48ad5bedc4ab6cabe6c4e498e8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1739023824}
   m_SourcePrefab: {fileID: 100100000, guid: f826bf48ad5bedc4ab6cabe6c4e498e8, type: 3}
 --- !u!4 &1074038105 stripped
 Transform:
@@ -22695,7 +22795,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7947911505737750455, guid: f826bf48ad5bedc4ab6cabe6c4e498e8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 789226247}
   m_SourcePrefab: {fileID: 100100000, guid: f826bf48ad5bedc4ab6cabe6c4e498e8, type: 3}
 --- !u!1 &1216734546
 GameObject:
@@ -22834,6 +22937,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1216734546}
   m_CullTransparentMesh: 1
+--- !u!1 &1223618708 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7947911505737750455, guid: f826bf48ad5bedc4ab6cabe6c4e498e8, type: 3}
+  m_PrefabInstance: {fileID: 1429843021}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1234259842
 GameObject:
   m_ObjectHideFlags: 0
@@ -23079,6 +23187,28 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 836353167708232207, guid: 858b55895b97d43598a633e158bb3fb5, type: 3}
   m_PrefabInstance: {fileID: 1435877526}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1421229671 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7947911505737750455, guid: d5762f992ea3bd544bb8287f66e8f844, type: 3}
+  m_PrefabInstance: {fileID: 830020774}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1421229674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1421229671}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9489a63c72e212c4393e35bbf904a988, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HarvestableResource
+  resourceType: 1
+  maxHealth: 10
+  resourceDropPrefab: {fileID: 7947911505737750455, guid: 6123bc6d07f1c483ba6a028c06bdc183, type: 3}
+  dropQuantity: 1
+  dropOffset: {x: 0.5, y: 0}
 --- !u!1001 &1429434772
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23134,13 +23264,33 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7947911505737750455, guid: f826bf48ad5bedc4ab6cabe6c4e498e8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1429434776}
   m_SourcePrefab: {fileID: 100100000, guid: f826bf48ad5bedc4ab6cabe6c4e498e8, type: 3}
 --- !u!4 &1429434773 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7947911505737750448, guid: f826bf48ad5bedc4ab6cabe6c4e498e8, type: 3}
   m_PrefabInstance: {fileID: 1429434772}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1429434776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 750268812}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9489a63c72e212c4393e35bbf904a988, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HarvestableResource
+  resourceType: 1
+  maxHealth: 10
+  resourceDropPrefab: {fileID: 7947911505737750455, guid: 6123bc6d07f1c483ba6a028c06bdc183, type: 3}
+  dropQuantity: 1
+  dropOffset: {x: 0.5, y: 0}
 --- !u!1001 &1429843021
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23196,13 +23346,33 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7947911505737750455, guid: f826bf48ad5bedc4ab6cabe6c4e498e8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1429843025}
   m_SourcePrefab: {fileID: 100100000, guid: f826bf48ad5bedc4ab6cabe6c4e498e8, type: 3}
 --- !u!4 &1429843022 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7947911505737750448, guid: f826bf48ad5bedc4ab6cabe6c4e498e8, type: 3}
   m_PrefabInstance: {fileID: 1429843021}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1429843025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1223618708}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9489a63c72e212c4393e35bbf904a988, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HarvestableResource
+  resourceType: 1
+  maxHealth: 10
+  resourceDropPrefab: {fileID: 7947911505737750455, guid: 6123bc6d07f1c483ba6a028c06bdc183, type: 3}
+  dropQuantity: 1
+  dropOffset: {x: 0.5, y: 0}
 --- !u!1001 &1435877526
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -23521,13 +23691,33 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7947911505737750455, guid: f826bf48ad5bedc4ab6cabe6c4e498e8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1519482186}
   m_SourcePrefab: {fileID: 100100000, guid: f826bf48ad5bedc4ab6cabe6c4e498e8, type: 3}
 --- !u!4 &1519482183 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7947911505737750448, guid: f826bf48ad5bedc4ab6cabe6c4e498e8, type: 3}
   m_PrefabInstance: {fileID: 1519482182}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1519482186
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 944523330}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9489a63c72e212c4393e35bbf904a988, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HarvestableResource
+  resourceType: 1
+  maxHealth: 10
+  resourceDropPrefab: {fileID: 7947911505737750455, guid: 6123bc6d07f1c483ba6a028c06bdc183, type: 3}
+  dropQuantity: 1
+  dropOffset: {x: 0.5, y: 0}
 --- !u!4 &1534834835 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 662449960397519996, guid: 204cf506a974140c8ba6960d76d585df, type: 3}
@@ -23676,6 +23866,28 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1726725045}
   m_CullTransparentMesh: 1
+--- !u!1 &1739023821 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7947911505737750455, guid: f826bf48ad5bedc4ab6cabe6c4e498e8, type: 3}
+  m_PrefabInstance: {fileID: 1074038104}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1739023824
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1739023821}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9489a63c72e212c4393e35bbf904a988, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HarvestableResource
+  resourceType: 1
+  maxHealth: 10
+  resourceDropPrefab: {fileID: 7947911505737750455, guid: 6123bc6d07f1c483ba6a028c06bdc183, type: 3}
+  dropQuantity: 1
+  dropOffset: {x: 0.5, y: 0}
 --- !u!1 &1740265732
 GameObject:
   m_ObjectHideFlags: 0
@@ -24122,13 +24334,33 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7947911505737750455, guid: 4c4e80b50a323dc478f7c84e0b8fdad2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1848198431}
   m_SourcePrefab: {fileID: 100100000, guid: 4c4e80b50a323dc478f7c84e0b8fdad2, type: 3}
 --- !u!4 &1848198429 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7947911505737750448, guid: 4c4e80b50a323dc478f7c84e0b8fdad2, type: 3}
   m_PrefabInstance: {fileID: 1848198428}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1848198431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 25262967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9489a63c72e212c4393e35bbf904a988, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HarvestableResource
+  resourceType: 1
+  maxHealth: 10
+  resourceDropPrefab: {fileID: 7947911505737750455, guid: 6123bc6d07f1c483ba6a028c06bdc183, type: 3}
+  dropQuantity: 1
+  dropOffset: {x: 0.5, y: 0}
 --- !u!1001 &1852483630
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24536,7 +24768,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7947911505737750455, guid: 139b2d65b3145ad45bc13b6d111199de, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 390511952}
   m_SourcePrefab: {fileID: 100100000, guid: 139b2d65b3145ad45bc13b6d111199de, type: 3}
 --- !u!1 &1951354773
 GameObject:
@@ -24805,13 +25040,33 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7947911505737750455, guid: d5762f992ea3bd544bb8287f66e8f844, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2016850358}
   m_SourcePrefab: {fileID: 100100000, guid: d5762f992ea3bd544bb8287f66e8f844, type: 3}
 --- !u!4 &2016850355 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7947911505737750448, guid: d5762f992ea3bd544bb8287f66e8f844, type: 3}
   m_PrefabInstance: {fileID: 2016850354}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2016850358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 660618916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9489a63c72e212c4393e35bbf904a988, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HarvestableResource
+  resourceType: 1
+  maxHealth: 10
+  resourceDropPrefab: {fileID: 7947911505737750455, guid: 6123bc6d07f1c483ba6a028c06bdc183, type: 3}
+  dropQuantity: 1
+  dropOffset: {x: 0.5, y: 0}
 --- !u!1 &2040651855
 GameObject:
   m_ObjectHideFlags: 0
@@ -25182,13 +25437,33 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7947911505737750455, guid: f826bf48ad5bedc4ab6cabe6c4e498e8, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2140073010}
   m_SourcePrefab: {fileID: 100100000, guid: f826bf48ad5bedc4ab6cabe6c4e498e8, type: 3}
 --- !u!4 &2140073007 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7947911505737750448, guid: f826bf48ad5bedc4ab6cabe6c4e498e8, type: 3}
   m_PrefabInstance: {fileID: 2140073006}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2140073010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 986939865}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9489a63c72e212c4393e35bbf904a988, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HarvestableResource
+  resourceType: 1
+  maxHealth: 10
+  resourceDropPrefab: {fileID: 7947911505737750455, guid: 6123bc6d07f1c483ba6a028c06bdc183, type: 3}
+  dropQuantity: 1
+  dropOffset: {x: 0.5, y: 0}
 --- !u!1001 &2141105656
 PrefabInstance:
   m_ObjectHideFlags: 0
