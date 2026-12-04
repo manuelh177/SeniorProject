@@ -22972,6 +22972,14 @@ PrefabInstance:
       propertyPath: inventoryObject
       value: 
       objectReference: {fileID: 161223883}
+    - target: {fileID: 5364180102491956287, guid: 8a5cda6d5aeb14224b37946da5841e0f, type: 3}
+      propertyPath: resources.Array.size
+      value: 14
+      objectReference: {fileID: 0}
+    - target: {fileID: 5364180102491956287, guid: 8a5cda6d5aeb14224b37946da5841e0f, type: 3}
+      propertyPath: 'resources.Array.data[13]'
+      value: Wooden Sword
+      objectReference: {fileID: 0}
     - target: {fileID: 5648342056641064921, guid: 8a5cda6d5aeb14224b37946da5841e0f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 338

@@ -7,9 +7,6 @@ public class CraftingManager : MonoBehaviour
     [Header("Skill Requirements")]
     [SerializeField] private SkillData craftingMastery;
 
-    [Header("Inventory")]
-    [SerializeField] private Inventory inventory;
-
     private PlayerData playerData;
 
     private void Awake()
@@ -26,6 +23,12 @@ public class CraftingManager : MonoBehaviour
         return playerData.GetSkillLevel(craftingMastery.skillID);
     }
 
+    // Returns the player's current quantity of a material.
+    public int GetMaterialAmount(string resourceName)
+    {
+        return playerData.GetResourceAmount(resourceName);
+    }
+
     // Checks whether the player has unlocked a recipe.
     public bool IsRecipeUnlocked(RecipeData recipe)
     {
@@ -33,8 +36,8 @@ public class CraftingManager : MonoBehaviour
                GetCraftingLevel() >= recipe.requiredLevel;
     }
 
-    // Combines material costs to prevent duplicate cost issues.
-    private Dictionary<string, int> GetTotalCosts(RecipeData recipe)
+    // Combines duplicate material requirements.
+    public Dictionary<string, int> GetTotalCosts(RecipeData recipe)
     {
         Dictionary<string, int> totalCosts =
             new Dictionary<string, int>();
@@ -53,12 +56,12 @@ public class CraftingManager : MonoBehaviour
     // Checks skill level and material availability.
     public bool CanCraft(RecipeData recipe)
     {
-        if (inventory == null || !IsRecipeUnlocked(recipe))
+        if (!IsRecipeUnlocked(recipe))
             return false;
 
         foreach (var cost in GetTotalCosts(recipe))
         {
-            if (playerData.GetResourceAmount(cost.Key) < cost.Value)
+            if (GetMaterialAmount(cost.Key) < cost.Value)
                 return false;
         }
 
@@ -82,9 +85,6 @@ public class CraftingManager : MonoBehaviour
             recipe.resultItemName,
             recipe.resultAmount
         );
-
-        // Update the displayed inventory.
-        inventory.RefreshInventory();
 
         Debug.Log("Crafted " + recipe.resultAmount +
                   " " + recipe.resultItemName + "!");
