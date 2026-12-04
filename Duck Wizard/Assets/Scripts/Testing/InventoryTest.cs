@@ -3,7 +3,7 @@ using UnityEngine;
 // Temporary testing tool for adding resources.
 public class InventoryTest : MonoBehaviour
 {
-    public Inventory inventory;
+    public OldInventory inventory;
 
     [SerializeField] private int amount = 100;
 

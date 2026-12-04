@@ -1,20 +1,27 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 // Displays and manages the player's inventory.
 // Resource quantities are stored in PlayerData so they
 // persist when transitioning between scenes.
 public class Inventory : MonoBehaviour
 {
-    private TextMeshProUGUI inventoryText;
+    // private TextMeshProUGUI inventoryText;
 
     [SerializeField] private string[] resources;
+    [SerializeField] private GameObject resourceRowPrefab;
+    [SerializeField] private GameObject inventoryObject;
+    [SerializeField] private GameObject contentObject; //attach the UI "content" child gameobject to this
+    private Transform contentTransform; // for adding children
+    private bool isInventoryHidden = true;
 
     private PlayerData playerData;
 
     void Awake()
     {
-        inventoryText = GetComponent<TextMeshProUGUI>();
+        // inventoryText = GetComponent<TextMeshProUGUI>();
+        contentTransform = contentObject.transform;
 
         // Access the shared persistent player data.
         playerData = PlayerData.GetOrCreate();
@@ -25,22 +32,44 @@ public class Inventory : MonoBehaviour
         RefreshInventory();
     }
 
+    void Update()
+    {
+        if (Keyboard.current.iKey.wasPressedThisFrame)
+        {
+            isInventoryHidden = !isInventoryHidden;
+            inventoryObject.SetActive(!isInventoryHidden);
+        }
+    }
+
     // Updates the inventory display using persistent data.
     // Displays only resources the player currently owns.
     public void RefreshInventory()
     {
-        inventoryText.text = "";
+        /*Inventory update: First, delete each row under the content gameObject. Then for each resource, add a resource row prefab as a child to content object if one is not there
+         already. Update the text on the row's children to specify the resource name and count.
+         */
+        // inventoryText.text = "";
+        
+        //delete existing rows
+        contentObject.DestroyAllChildren();
 
         for (int i = 0; i < resources.Length; i++)
         {
+            // fetch resource amount
             int amount = playerData.GetResourceAmount(resources[i]);
 
             // Hide resources with no remaining quantity.
-            if (amount <= 0)
-                continue;
+            // if (amount <= 0)
+            //     continue;
 
-            inventoryText.text += resources[i] + " - "
-                + amount.ToString() + "\n";
+            // add resourceRow to content
+            GameObject newRow = Instantiate(resourceRowPrefab, contentTransform, false);
+            
+            // use helper to update resource text
+            newRow.GetComponent<ResourceRow>().UpdateResourceTextFields(resources[i], amount);
+            
+            // inventoryText.text += resources[i] + " - "
+            //     + amount.ToString() + "\n";
         }
     }
 
