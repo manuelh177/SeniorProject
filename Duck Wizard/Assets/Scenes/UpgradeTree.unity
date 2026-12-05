@@ -2787,7 +2787,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OldInventory
   resources:
   - Wood
-  - Red Wood
+  - Rare Wood
+  - Stone
+  - Iron
+  - Gold
+  - Rare Ore
+  - Rare Gems
+  - Herbs
+  - Rare Herbs
+  - Common Fish
+  - Uncommon Fish
+  - Rare Fish
+  - Legandary Fish
 --- !u!1 &828357700
 GameObject:
   m_ObjectHideFlags: 0

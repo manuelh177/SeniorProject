@@ -1810,6 +1810,8 @@ MonoBehaviour:
   craftingManager: {fileID: 1250781111}
   recipes:
   - {fileID: 11400000, guid: c8aeb072cdad2b142b97a3d5acaff9bc, type: 2}
+  - {fileID: 11400000, guid: 646cb1d276c16f34699374833e0a1c15, type: 2}
+  - {fileID: 11400000, guid: afb846c548a1f9c4781e67bef1d63f2b, type: 2}
   recipeListContent: {fileID: 1846327416}
   recipeButtonPrefab: {fileID: 7181749904024299542, guid: 62fb98e8e9102bc49b617ac077fddeca, type: 3}
   recipeNameText: {fileID: 1891617344}

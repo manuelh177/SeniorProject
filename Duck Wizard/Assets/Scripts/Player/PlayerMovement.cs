@@ -12,6 +12,14 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float dashCooldown = 1f;
     [SerializeField] private float peckDuration = 0.4f;
 
+    // Walking audio settings.
+    [Header("Walking Audio")]
+    [SerializeField] private AudioSource walkingAudioSource;
+    [SerializeField] private float walkStepInterval = 0.4f;
+    [SerializeField] private float sprintStepInterval = 0.25f;
+
+    private float footstepTimer;
+
     private Rigidbody2D rb;
     private Vector2 movement;
     private Vector2 dashDirection;
@@ -73,7 +81,43 @@ public class PlayerMovement : MonoBehaviour
                 isDashing = false;
             }
         }
+
         UpdateAnimation();
+
+        // Walking audio.
+        UpdateFootsteps();
+    }
+
+    // Plays footsteps while walking or sprinting.
+    private void UpdateFootsteps()
+    {
+        if (walkingAudioSource == null)
+            return;
+
+        // Do not play footsteps while idle, dashing or paused.
+        if (movement == Vector2.zero ||
+            isDashing ||
+            Time.timeScale == 0f)
+        {
+            footstepTimer = 0f;
+
+            if (walkingAudioSource.isPlaying)
+                walkingAudioSource.Stop();
+
+            return;
+        }
+
+        footstepTimer -= Time.deltaTime;
+
+        if (footstepTimer <= 0f)
+        {
+            walkingAudioSource.Play();
+
+            // Sprinting produces more frequent footsteps.
+            footstepTimer = isSprinting
+                ? sprintStepInterval
+                : walkStepInterval;
+        }
     }
 
     void UpdateAnimation()
@@ -86,10 +130,10 @@ public class PlayerMovement : MonoBehaviour
 
             if (peckAnim > 0f) return;
 
-            currentAnim = ""; //switch back to idle/walk/run
+            currentAnim = "";
         }
 
-        //Pick the animation: idle when still, walk or run when moving
+        // Pick the animation: idle, walk or run.
         string newAnim = "idle";
 
         if (movement != Vector2.zero)
@@ -97,24 +141,25 @@ public class PlayerMovement : MonoBehaviour
             newAnim = (isSprinting || isDashing) ? "run" : "walk";
         }
 
-        //Only switch when it changes, so the animation doesn't restart every frame
+        // Only switch when the animation changes.
         if (newAnim != currentAnim)
         {
             anim.Play(newAnim);
             currentAnim = newAnim;
         }
 
-        //Face the direction the player is moving
+        // Face the direction the player is moving.
         if (sprite != null && movement.x != 0)
         {
             sprite.flipX = movement.x < 0;
         }
     }
+
     public void PlayPeck()
     {
         if (anim == null) return;
 
-        anim.Play("peck", 0, 0f); // restart the peck from the first frame
+        anim.Play("peck", 0, 0f);
         currentAnim = "peck";
         peckAnim = peckDuration;
     }
@@ -129,7 +174,7 @@ public class PlayerMovement : MonoBehaviour
         }
         else
         {
-            // Normal walking or sprinting
+            // Normal walking or sprinting.
             float currentSpeed = isSprinting
                 ? sprintSpeed
                 : moveSpeed;
@@ -155,10 +200,10 @@ public class PlayerMovement : MonoBehaviour
     {
         isDashing = true;
 
-        // Save the direction when dash begins
+        // Save the direction when dash begins.
         dashDirection = movement;
 
-        // Reset timers
+        // Reset timers.
         dashTimer = dashDuration;
         cooldownTimer = dashCooldown;
     }

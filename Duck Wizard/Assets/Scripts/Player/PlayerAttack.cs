@@ -17,6 +17,9 @@ public class PlayerAttack : MonoBehaviour
     [Header("Visual Feedback")]
     [SerializeField] private GameObject attackIndicator;
     [SerializeField] private float indicatorDuration = 0.15f;
+    
+    [Header("Attack Audio")]
+    [SerializeField] private AudioSource peckAudioSource;
 
     private float nextAttackTime;
     private Health playerHealth;
@@ -46,6 +49,12 @@ public class PlayerAttack : MonoBehaviour
     void Attack()
     {
         nextAttackTime = Time.time + attackCooldown;
+
+        // Play the pecking sound whenever an attack is performed.
+        if (peckAudioSource != null)
+        {
+            peckAudioSource.Play();
+        }
 
         if (movement != null)
         {
