@@ -23,7 +23,7 @@ public class sellMenu : MonoBehaviour
     {
         if (Welcometxt == null) return;
 
-        //Later, when saving is added, it allows the player's name to appear
+        //Later when saving is added, it allows the player's name to appear
         string playerName = PlayerPrefs.GetString("PlayerName", "");
 
         if (playerName == "")
@@ -52,8 +52,7 @@ public class sellMenu : MonoBehaviour
         inventorytxt.text = string.Join("\n", items);
     }
 
-    // Builds one line of text for each item the player owns.
-    // This is the only part that needs the Inventory script.
+    //Builds one line of text for each item the player owns.
     List<string> GetItemLines()
     {
         List<string> lines = new List<string>();
