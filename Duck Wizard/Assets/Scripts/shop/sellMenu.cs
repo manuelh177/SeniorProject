@@ -2,16 +2,26 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class sellMenu : MonoBehaviour
 {
-    public TMP_Text Welcometxt;   
+    public TMP_Text Welcometxt;
     public TMP_Text inventorytxt; 
+    public TMP_Text coinstxt;    
+    public Transform itemList;  
+
+    public float rowHeight = 60f;
+    public float rowFontSize = 32f;
+
+    //Coins are stored in PlayerData
+    const string coinName = "Coins";
 
     void Start()
     {
         ShowWelcome();
-        ShowItems();
+        SetupLayout();
+        RefreshScreen();
     }
 
     public void goToShop()
@@ -36,32 +46,52 @@ public class sellMenu : MonoBehaviour
         }
     }
 
-    void ShowItems()
+    //Makes the item buttons stack in a column
+    void SetupLayout()
     {
-        if (inventorytxt == null) return;
+        if (itemList == null) return;
 
-        List<string> items = GetItemLines();
+        VerticalLayoutGroup layout = itemList.GetComponent<VerticalLayoutGroup>();
 
-        if (items.Count == 0)
+        if (layout == null)
         {
-            inventorytxt.text = "You have no items!";
-            return;
+            layout = itemList.gameObject.AddComponent<VerticalLayoutGroup>();
         }
 
-        //One item per line
-        inventorytxt.text = string.Join("\n", items);
+        layout.spacing = 10f;
+        layout.childAlignment = TextAnchor.UpperLeft;
+        layout.childControlWidth = true;
+        layout.childControlHeight = true;
+        layout.childForceExpandWidth = true;
+        layout.childForceExpandHeight = false;
     }
 
-    //Builds one line for every crafted item the player owns.
-    //Crafted items are saved with "(Good)" or "(Poor)" on the end of their name, so new recipes show up here automatically.
-    List<string> GetItemLines()
+    // pdates the coin counter and rebuilds the list of items
+    void RefreshScreen()
     {
-        List<string> lines = new List<string>();
+        PlayerData playerData = PlayerData.GetOrCreate();
 
-        Dictionary<string, int> everything = PlayerData.GetOrCreate().GetAllResources();
+        if (coinstxt != null)
+        {
+            coinstxt.text = "Coins: " + playerData.GetResourceAmount(coinName);
+        }
+
+        if (itemList == null) return;
+
+        // Remove the old buttons
+        foreach (Transform child in itemList)
+        {
+            child.gameObject.SetActive(false);
+            Destroy(child.gameObject);
+        }
+
+        //Crafted items are saved with "(Good)" or "(Poor)" on the end of their name,
+        Dictionary<string, int> everything = playerData.GetAllResources();
 
         List<string> names = new List<string>(everything.Keys);
         names.Sort();
+
+        int rowCount = 0;
 
         foreach (string itemName in names)
         {
@@ -71,14 +101,66 @@ public class sellMenu : MonoBehaviour
 
             if (itemName.EndsWith(ItemQuality.GoodTag))
             {
-                lines.Add(itemName + " x" + owned + " - " + ItemQuality.GoodPrice + " coins each");
+                CreateRow(itemName, owned, ItemQuality.GoodPrice);
+                rowCount++;
             }
             else if (itemName.EndsWith(ItemQuality.PoorTag))
             {
-                lines.Add(itemName + " x" + owned + " - " + ItemQuality.PoorPrice + " coins each");
+                CreateRow(itemName, owned, ItemQuality.PoorPrice);
+                rowCount++;
             }
         }
 
-        return lines;
+        if (inventorytxt != null)
+        {
+            inventorytxt.text = rowCount == 0 ? "You have no items!" : "";
+        }
+    }
+
+    //Creates one clickable button for an item
+    void CreateRow(string itemName, int owned, int price)
+    {
+        GameObject row = new GameObject(itemName + " button", typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
+        row.transform.SetParent(itemList, false);
+
+        row.GetComponent<LayoutElement>().preferredHeight = rowHeight;
+
+        Button button = row.GetComponent<Button>();
+        ColorBlock colors = button.colors;
+        colors.normalColor = new Color(1f, 1f, 1f, 0.12f);
+        colors.highlightedColor = new Color(1f, 1f, 1f, 0.3f);
+        colors.pressedColor = new Color(1f, 1f, 1f, 0.5f);
+        button.colors = colors;
+
+        GameObject textObject = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
+        textObject.transform.SetParent(row.transform, false);
+
+        TextMeshProUGUI text = textObject.GetComponent<TextMeshProUGUI>();
+        text.text = itemName + " x" + owned + "  -  " + price + " coins";
+        text.fontSize = rowFontSize;
+        text.color = Color.white;
+        text.alignment = TextAlignmentOptions.MidlineLeft;
+        text.raycastTarget = false;
+
+        RectTransform textRect = text.rectTransform;
+        textRect.anchorMin = Vector2.zero;
+        textRect.anchorMax = Vector2.one;
+        textRect.offsetMin = new Vector2(15f, 0f);
+        textRect.offsetMax = new Vector2(-15f, 0f);
+
+        button.onClick.AddListener(() => SellOne(itemName, price));
+    }
+
+    //Sells one of the clicked item
+    void SellOne(string itemName, int price)
+    {
+        PlayerData playerData = PlayerData.GetOrCreate();
+
+        if (playerData.GetResourceAmount(itemName) <= 0) return;
+
+        playerData.UpdateResource(itemName, -1);
+        playerData.UpdateResource(coinName, price);
+
+        RefreshScreen();
     }
 }
