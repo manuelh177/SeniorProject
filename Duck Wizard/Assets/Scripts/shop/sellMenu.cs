@@ -5,8 +5,8 @@ using UnityEngine.SceneManagement;
 
 public class sellMenu : MonoBehaviour
 {
-    public TMP_Text Welcometxt;  
-    public TMP_Text inventorytxt;
+    public TMP_Text Welcometxt;   
+    public TMP_Text inventorytxt; 
 
     void Start()
     {
@@ -23,7 +23,7 @@ public class sellMenu : MonoBehaviour
     {
         if (Welcometxt == null) return;
 
-        //Later when saving is added, it allows the player's name to appear
+        //When saving is added, it will add the player's name to the shop
         string playerName = PlayerPrefs.GetString("PlayerName", "");
 
         if (playerName == "")
@@ -52,10 +52,33 @@ public class sellMenu : MonoBehaviour
         inventorytxt.text = string.Join("\n", items);
     }
 
-    //Builds one line of text for each item the player owns.
+    //Builds one line for every crafted item the player owns.
+    //Crafted items are saved with "(Good)" or "(Poor)" on the end of their name, so new recipes show up here automatically.
     List<string> GetItemLines()
     {
         List<string> lines = new List<string>();
+
+        Dictionary<string, int> everything = PlayerData.GetOrCreate().GetAllResources();
+
+        List<string> names = new List<string>(everything.Keys);
+        names.Sort();
+
+        foreach (string itemName in names)
+        {
+            int owned = everything[itemName];
+
+            if (owned <= 0) continue;
+
+            if (itemName.EndsWith(ItemQuality.GoodTag))
+            {
+                lines.Add(itemName + " x" + owned + " - " + ItemQuality.GoodPrice + " coins each");
+            }
+            else if (itemName.EndsWith(ItemQuality.PoorTag))
+            {
+                lines.Add(itemName + " x" + owned + " - " + ItemQuality.PoorPrice + " coins each");
+            }
+        }
+
         return lines;
     }
 }
