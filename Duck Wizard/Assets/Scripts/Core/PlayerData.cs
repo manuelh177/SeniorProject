@@ -93,6 +93,11 @@ public class PlayerData : MonoBehaviour
         skillLevels.Clear();
     }
 
+    public Dictionary<string, int> GetAllResources()
+    {
+        return new Dictionary<string, int>(resources);
+    }
+
     // Clears the instance reference if this object is destroyed.
     private void OnDestroy()
     {

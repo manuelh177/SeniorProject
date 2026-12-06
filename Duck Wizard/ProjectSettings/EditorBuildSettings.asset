@@ -29,4 +29,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/sellScene.unity
     guid: f8861f210e1125a4aa29ed4eb4c6b335
+  - enabled: 1
+    path: Assets/Scenes/craftingMiniGame.unity
+    guid: a4b3e1911e785d5429487279d4116ed5
   m_configObjects: {}

@@ -91,4 +91,16 @@ public class CraftingManager : MonoBehaviour
 
         return true;
     }
+    public bool StartCraft(RecipeData recipe)
+    {
+        if (!CanCraft(recipe))
+            return false;
+
+        foreach (var cost in GetTotalCosts(recipe))
+        {
+            playerData.UpdateResource(cost.Key, -cost.Value);
+        }
+
+        return true;
+    }
 }

@@ -1,6 +1,7 @@
 using System.Text;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 // Manages the crafting menu and connects its visual
@@ -222,16 +223,12 @@ public class CraftingUI : MonoBehaviour
         if (selectedRecipe == null)
             return;
 
-        if (craftingManager.CraftItem(selectedRecipe))
+        if (craftingManager.StartCraft(selectedRecipe))
         {
-            RefreshMaterials();
+            CraftingSession.itemName = selectedRecipe.resultItemName;
+            CraftingSession.amount = selectedRecipe.resultAmount;
 
-            craftingStatusText.text =
-                "Crafted " + selectedRecipe.resultAmount +
-                " " + selectedRecipe.resultItemName + "!";
-
-            craftingStatusText.color =
-                new Color32(56, 116, 61, 255);
+            SceneManager.LoadScene("craftingMiniGame");
         }
         else
         {
